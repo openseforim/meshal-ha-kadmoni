@@ -85,6 +85,17 @@ The two manifests were not opened themselves; their addresses are from the Bibli
 - **Yiddish:** nine editions known, more than the Hebrew ones (Encyclopaedia Judaica). The first: Frankfurt an der Oder, Gershon Wiener, 1693; also Frankfurt am Main, David ben Jacob Kronau, 1763/64
   (In geveb, notes 40-41, after Habermann, *YIVO-bleter* 13 (1938), 95-101). The *Ku-bukh* (Verona 1595) retells eight of its fables without the frame (In geveb).
 
+### Scans on disk (report of the download, 29-Dec-2026; the notes on the contents are Gemini's and were not all checked)
+
+`openseforim-scans/scans/meshal-ha-kadmoni/`, with `SOURCES.md`:
+
+- Venice, about 1546: the Library's images (141; **0082, 0101 and 0103 are cut short**, download them again), and two more copies, HebrewBooks 42378 and 45890 (45890 is in our scan panel).
+- Brescia, about 1491: the two Florence copies of the list above.
+- Frankfurt an der Oder: HebrewBooks 24370 (1800) and 45919 (with *Sefer ha-Tapuah*). HebrewBooks dates 45919 to 1693, but its approbation on p. 2 is of 22 Menahem Av 5559 (August 1799).
+- Bodleian Opp. 154; Bodleian Can. Or. 59, whose leaves are bound out of order (image 0005 = 51r, 0062 = 28v, 0118 = 57v, the colophon); Munich Cod. hebr. 107, which holds other works too
+  (*Meshal ha-Kadmoni* begins at image 0005).
+- Not to be had by script: the second Soncino edition of about 1497 (Paris, Gallica btv1b105511221; Parma). HebrewBooks 22455 was left out: it may be the facsimile of 1977.
+
 ## 5. Typed texts
 
 - **Project Ben-Yehuda** ([author page](https://benyehuda.org/author/1476), opened; "public domain"): eight pieces, not the whole book: stories, some from Schirmann's anthology (Mosad Bialik, 1956),
