@@ -5,7 +5,7 @@ reports/
 # built by GitHub Actions (.github/workflows/build.yml), not committed
 docs/*.html
 docs/work.json
+docs/corrections.tsv
 
-# work files, and the press's table of corrections (its text file is in git; the table waits for its yes)
+# work files
 SCANS-HANDOFF-PROMPT.md
-source/*corrections.tsv

@@ -1,20 +1,20 @@
 [
  [86, 11, "אלא בעיניו", "אליו בעיניו", "A slip for אלא, \"only\""],
- [86, 13, "והזרים", "והזדים", "\"and the arrogant\", for \"and the strangers\"; the translation follows it"],
+ [86, 13, "והזדים", "והזדים", "\"and the arrogant\", for \"and the strangers\"", "והזרים"],
  [86, 17, "ופועל", "ופעל", "\"and made\", as in Exodus 15:17; the translation follows it"],
  [86, 17, "ואיסרה", "ואסרה", "The spelling of Numbers 30:5"],
  [86, 24, "ביחסה", "ביחס׳", "A shortened word, for ביחסו, \"his pedigree\"; Venice has \"her pedigree\". The translation reads \"his\""],
- [86, 25, "ותעש", "ותחת", ""],
- [87, 5, "והסכל", "והשכל", "\"and reason\", for \"and the fool\"; the translation follows it"],
- [87, 13, "למשמועתו", "לשמועתו", ""],
- [87, 18, "ויהי בכל", "ויהי לו בכל", "\"he had\"; the translation follows it"],
+ [86, 25, "ותחש", "ותחת", "", "ותעש"],
+ [87, 5, "והשכל", "והשכל", "\"and reason\", for \"and the fool\"", "והסכל"],
+ [87, 13, "לשמועתו", "לשמועתו", "", "למשמועתו"],
+ [87, 18, "ויהי לו בכל", "ויהי לו בכל", "\"he had\"", "ויהי בכל"],
  [87, 34, "למען אמצא חן בעיניך / איעצך", "למען איעצך", "\"that I may know you, so that I may advise you\", without \"and find favor in your sight\""],
  [87, 36, "להשיבו", "להשיב", "\"to answer\", without \"him\""],
  [88, 6, "בערי מענה", "בעדים מענה", "\"among witnesses\", perhaps a slip for בערים, \"in the towns\""],
  [88, 9, "הימצא איש", "התכיר איש", "\"do you know a man\", for \"is there a man to be found\""],
  [88, 21, "באהל", "באהלי", "\"my tent\"; the translation follows it"],
- [89, 3, "לגרלו", "לדלגו", "\"to leap over it\"; the word in the Venice print has no meaning. The translation follows it"],
+ [89, 3, "לדלגו", "לדלגו", "\"to leap over it\"; the word in the Venice print has no meaning", "לגרלו"],
  [89, 8, "לאכול", "ולאכול", "\"and to eat\"; the translation follows it"],
  [89, 8, "וישבח", "וישבע", "\"and he was satisfied\", for \"and he gave praise\"; the translation follows it"],
- [89, 12, "האצלים", "הצאלים", "\"the lotus trees\", under which Behemoth lies in Job 40:21; the translation follows it"]
+ [89, 12, "הצאלים", "הצאלים", "\"the lotus trees\", under which Behemoth lies in Job 40:21", "האצלים"]
 ]

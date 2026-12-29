@@ -13,8 +13,8 @@ source: the check compares them all. Spaces, strokes, dots, | and { } are not co
 between two columns: join them). [?X], a letter that is hard to see, stands as X, with a note.
 
 The parts are in scripts/config.py: STARTS (gate, page, line; a line as the press counts it, after @PAGE).
-The readings of the first edition, Brescia about 1491, are in data/brescia/NN.json: [[page, line, word of our text, reading of Brescia, note in English or ""], ...];
-their notes count from NN501 ("B1" on the page), so they move no other note."""
+The readings of the first edition, Brescia about 1491, are in data/brescia/NN.json: [[page, line, word of our text, reading of Brescia, note in English or "", (the word of the
+Venice print, when the text takes the word from Brescia)], ...]; their notes count from NN501 ("B1" on the page), so they move no other note."""
 import csv
 import json
 import os
@@ -43,6 +43,10 @@ def source_lines():
             page, n = int(m[1]), 0
         elif page:
             n += 1
+            if (page, n) in C.READINGS:
+                old, new = C.READINGS[page, n]
+                assert old in t, f"config.READINGS: {old} is not in p. {page} line {n}"
+                t = t.replace(old, new)
             out.append((page, n, t))
     return out
 
@@ -174,55 +178,89 @@ def words(t):
     return ["".join(LETTER.findall(w)) for w in t.split()]
 
 
+FIRST = "the first edition (Brescia, about 1491)"
+
+
 def notes_of(num, src, own, blocks, n, he, en):
-    """The press's list: a note on each corrected word, each doubtful letter and each word that is perhaps a misprint."""
+    """The notes on the print. Two lists:
+    - the press's table (source/...-corrections.tsv): the notes NN001.. ; the number of each stands in data/press_notes.json ("number": [page, line, the print, our text]),
+      because the number is the lasting ID of the note: a new note takes the next free number, and the page shows its own count (build_site.py).
+    - data/brescia/NN.json, the notes NN501.. ; an entry with a sixth field is a word that the text now takes from the first edition: the field is what the
+      Venice print has ("misread": the Venice print has the word too, and an earlier version of the press's file had misread it)."""
     with (SRC / "Mashal-HaKadmoni-corrections.tsv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.reader(f, delimiter="\t"))[1:]
     s_let = [(c, pl) for c, pl in src if LETTER.match(c)]
     o_let = [(c, pl) for c, pl in own if LETTER.match(c)]
-    found, seen = [], set()
     a, b = bounds(num)
-    for p, line, kind, old, new, remark in ([*r, ""][:6] for r in rows):
-        place = (int(p), int(line))
-        if not a <= place < b:
-            continue
+
+    def at(place, word, where):
+        """The row of ours that holds the last letter of the word."""
         idx = [k for k, x in enumerate(s_let) if x[1] == place]
-        want = "".join(LETTER.findall(clean(new)))
-        text = "".join(c for c, _ in s_let[idx[0]:idx[-1] + 1]) if idx else ""
-        if not want:
-            continue            # a stroke or a mark only
-        if want not in text:
-            print(f"  not in its line, no note: p. {p} line {line}: {old} -> {new}")
+        text, want = "".join(s_let[k][0] for k in idx), "".join(LETTER.findall(clean(word)))
+        if not want or want not in text or (where == "brescia" and text.count(want) != 1):
+            sys.exit(f"{where}, part {num}: {word} stands {text.count(want) if want else 0} times in p. {place[0]} line {place[1]}")
+        return o_let[idx[0] + text.index(want) + len(want) - 1][1]
+
+    found, more = [], []
+    bf = ROOT / "data" / "brescia" / f"{num:02d}.json"
+    bres = json.loads(bf.read_text(encoding="utf-8")) if bf.exists() else []
+    numbers = json.loads((ROOT / "data" / "press_notes.json").read_text(encoding="utf-8"))
+    for no, (p, line, old, new) in numbers.items():
+        if int(no) // 1000 != num:
             continue
-        at = o_let[idx[0] + text.index(want) + len(want) - 1][1]
-        if (at, old) in seen:
+        if (p, line) in C.READINGS and new in C.READINGS[p, line][1]:
+            h, e = f"כך בדפוס: {new}", f"So the print, clear in another copy (HebrewBooks 45890); in the Library's copy the word is worn, and the press's file has {clean(old)}."
+            found.append((at((p, line), new, "press_notes.json"), int(no), h, e))
             continue
-        seen.add((at, old))
-        if kind.startswith("misprint"):
-            found.append((at, f"בדפוס: {old}", f"The print has {old}; corrected to {new}." + (f" {remark}." if remark else "")))
-        elif kind.startswith("perhaps"):
-            r = remark.strip().rstrip(".")
-            found.append((at, f"כך בדפוס: {old}", f"So the print; {r}." if r else "So the print; perhaps a misprint."))
+        row = [r for r in rows if r[0] == str(p) and r[1] == str(line) and (r[3], r[4]) == (old, new)] or [r for r in rows if r[0] == str(p) and r[1] == str(line) and clean(new) in clean(r[4])]
+        if not row:
+            sys.exit(f"press_notes.json {no}: no such row in the press's table")
+        found.append((at((p, line), new, "press_notes.json"), int(no), *press_note(row[0], old, clean(new))))
+    for at_, no, h, e in found:
+        he[no], en[no] = h, e
+        blocks[at_[0]].setdefault("calls", []).append([at_[1], no])
+    for p, line, word, bres_, note, *old in bres:
+        if old and old[0] == "misread":
+            h, e = f"כך גם בדפוס ברישיה: {bres_}", f"So the Venice print, and so {FIRST}{said(note)}"
+        elif old:
+            h, e = f"בדפוס ונציה: {old[0]}; תוקן על פי דפוס ברישיה: {bres_}", f"The print has {old[0]}; corrected from {FIRST}, which has {bres_}{said(note)}"
         else:
-            m = re.findall(r"\[\?([^\]]*)\]", old)
-            found.append((at, "קריאה מסופקת: " + clean(new), f"In {clean(new)} the letter {' and '.join(m)} is hard to see in the print." if "".join(LETTER.findall("".join(m)))
-                          else f"A sign in {clean(new)} is hard to see in the print."))
-    for at, h, e in sorted(found, key=lambda x: x[0]):
+            h, e = f"דפוס ברישיה: {bres_}", f"T{FIRST[1:]} has {bres_}{said(note)}"
+        more.append((at((p, line), word, "brescia"), h, e))
+    n = num * 1000 + 500
+    for at_, h, e in sorted(more, key=lambda x: x[0]):
         n += 1
         he[n], en[n] = h, e
-        blocks[at[0]].setdefault("calls", []).append([at[1], n])
-    n, more, bf = num * 1000 + 500, [], ROOT / "data" / "brescia" / f"{num:02d}.json"
-    for p, line, word, bres, note in json.loads(bf.read_text(encoding="utf-8")) if bf.exists() else []:
-        idx = [k for k, x in enumerate(s_let) if x[1] == (p, line)]
-        text, want = "".join(s_let[k][0] for k in idx), "".join(LETTER.findall(word))
-        if not want or text.count(want) != 1:
-            sys.exit(f"brescia/{num:02d}.json: {word} stands {text.count(want) if want else 0} times in p. {p} line {line} (wanted: once; give more letters of the line)")
-        more.append((o_let[idx[0] + text.index(want) + len(want) - 1][1], f"דפוס ברישיה: {bres}", f"The first edition (Brescia, about 1491) has {bres}{said(note)}"))
-    for at, h, en_ in sorted(more, key=lambda x: x[0]):
-        n += 1
-        he[n], en[n] = h, en_
-        blocks[at[0]].setdefault("calls", []).append([at[1], n])
+        blocks[at_[0]].setdefault("calls", []).append([at_[1], n])
+    for x in blocks:
+        x.get("calls", []).sort(key=lambda c: (c[0], c[1] % 1000 > 500))
     return n
+
+
+def press_note(row, old, new):
+    """(Hebrew, English) of a note from one row of the press's table."""
+    kind, remark, bres, decided = row[2], row[5].strip().rstrip("."), row[6].strip(), row[7]
+    same = "".join(LETTER.findall(clean(new))) in "".join(LETTER.findall(bres))
+    if kind.startswith("misprint"):
+        if "against both" in decided:
+            why = f", against {FIRST}, which has {bres}" if LETTER.search(bres) else f"; the word is not in {FIRST}"
+        else:
+            why = f", as in {FIRST}" if same else f"; {FIRST} has {bres}" if LETTER.search(bres) else ""
+        return f"בדפוס: {old}", f"The print has {old}; corrected to {new}{why}." + (f" {remark}." if remark else "")
+    if kind.startswith("perhaps"):
+        both = f"So the print and {FIRST}" if same else f"So the print; {FIRST} has {bres}" if LETTER.search(bres) else "So the print"
+        return f"כך בדפוס: {new}", f"{both}; {remark or 'perhaps a misprint'}."
+    if kind.startswith("lost"):
+        if same:
+            return f"קריאה מסופקת, הושלמה על פי דפוס ברישיה: {new}", f"In {new} letters are lost or hard to see in the copy of the print that the text follows; they are filled in from {FIRST}."
+        return f"קריאה מסופקת: {new}", f"In {new} letters are lost or hard to see in the copy of the print that the text follows; {FIRST} has {bres}."
+    if kind.startswith("our file"):
+        return f"כך בדפוס: {new}", f"So the print; an earlier version of this text had misread the word." if not LETTER.search(bres) else f"So the print and {FIRST}; an earlier version of this text had misread the word."
+    if kind.startswith("unclear"):
+        return f"קריאה מסופקת: {new}", f"A letter or a sign in {new} is hard to see in the print."
+    if kind.startswith("the editions"):
+        return f"דפוס ברישיה: {bres}", f"T{FIRST[1:]} has {bres}."
+    return f"כך בדפוס: {new}", f"A mark at {new} was hard to see in the print; it was looked at again, and the word stands as it is here."
 
 
 def said(note):

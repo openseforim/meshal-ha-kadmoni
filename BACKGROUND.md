@@ -70,7 +70,8 @@ Raphael Loewe published the whole book in 2004, in Hebrew and in English rhymed 
 ## 6. How to read this edition
 
 - The Hebrew text is that of [Baal Shem Tov House Press](https://baalshemtovhouse.com/manuscripts/mashal-hakadmoni-venice-1546), under the license CC BY-SA 4.0. It
-  follows the Venice print, in the copy of the Library of Congress. The page images are from the same copy.
+  follows the Venice print, in the copy of the Library of Congress. The press compared it with the first edition and corrected
+  misprints from it. The page images are from another copy of the same print, which is easier to read.
 - The book is in rhymed prose: short clauses that rhyme in pairs or groups, with poems between them. The slanted strokes of the print mark the
   clauses. The English is close and plain, and does not rhyme.
 - Almost every clause borrows words from the Bible, often in a new and playful sense. References in gray brackets, such as [1 Sam 24:14], name the verse.

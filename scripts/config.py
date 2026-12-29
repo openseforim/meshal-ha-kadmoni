@@ -17,6 +17,8 @@ SCAN_TITLE = "image {page} of the scan of the Venice print: show the scan"
 PDF_OFFSET = 0
 SKIP_EMPTY = True
 PAGES, FIXES = {}, []           # the page starts are in data/part-NN.he.txt
+# places where we read the print otherwise than the press's file: (page, line): (the file, our reading). The files in source/ stay as the press sent them.
+READINGS = {(62, 25): ("ר[?ג]ל[?וי]", "בגלוי"), (118, 20): ("והיה לנו", "ויהיה לנו")}     # clear in HebrewBooks 45890; worn in the Library's copy
 
 GATES = {0: "Title page and preface", 1: "Gate 1: Reason and Wisdom", 2: "Gate 2: Repentance", 3: "Gate 3: Good Counsel",
          4: "Gate 4: Humility", 5: "Gate 5: The Fear of God"}
@@ -42,17 +44,19 @@ nations, and that he wrote these fables to give them a Hebrew book of the same k
 
 INDEX_BODY = f"""<h2>The Hebrew text</h2>
 <ul>
-<li><b><a href="{PRESS}">{CREDIT}</a></b> (the edition of December 2026, CC BY-SA 4.0), used with the kind permission of the press. It follows
+<li><b><a href="{PRESS}">{CREDIT}</a></b> (the edition of 29 December 2026, CC BY-SA 4.0), used with the kind permission of the press. It follows
 one copy of the Venice print of about 1546: <a href="https://hdl.loc.gov/loc.rbc/Rosenwald.0845">Rosenwald 845</a> of the Library of
-Congress.</li>
-<li><b>The first edition</b>, Brescia, about 1491. The notes with a B (B1, B2 …) give its readings where they change or confirm a word. They were read from the page
-images of two copies in the Biblioteca Nazionale Centrale, Florence (Magl. M.6.27 and Magl. 22.B.6.32). The Hebrew text on the page stays that of the Venice print; where the
-translation follows the first edition, the note says so.</li>
+Congress. The press compared it with the first edition: where Venice has a slip and the first edition the right word, the text has the right word; where both
+make sense, Venice stands; where both have the same doubtful word, it stands, and a note says "perhaps".</li>
+<li><b>The first edition</b>, Brescia, about 1491. The notes with a B (B1, B2 …) give its readings where they correct, change or confirm a word. They were read from the page
+images of two copies in the Biblioteca Nazionale Centrale, Florence (Magl. M.6.27 and Magl. 22.B.6.32). The notes say what the Venice print has where the text was corrected,
+and where the translation follows the first edition against the text on the page.</li>
 <li><b>Images of the print.</b> The scan panel shows another copy of the same print, <a href="https://hebrewbooks.org/45890">HebrewBooks 45890</a>, because it is
 easier to read; a letter can look a little different there. The link above the panel opens the color image of the copy that the text follows: Library of Congress,
 Rare Book and Special Collections Division.</li>
 <li><b>Corrections.</b> A small number in the text is the call of a note on the print: a misprint that the press corrected, a letter that is hard to see,
-or a word that may be a misprint and stands as printed.</li>
+or a word that may be a misprint and stands as printed. The whole list of the press, with the readings of both editions:
+<a href="corrections.html">Corrections: Baal Shem Tov House Press</a>.</li>
 <li><b>Pictures.</b> The words above a woodcut have a row of their own, and the woodcut stands under it, cut out of HebrewBooks 45890 and straightened. "Image 14" is the start of a page of the print, by the Library's number of the image; it shows the whole page.</li>
 </ul>
 

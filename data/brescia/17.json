@@ -1,5 +1,5 @@
 [
- [73, 4, "בתואר", "כתואר", "As in Judges 8:18"],
+ [73, 4, "כתואר", "כתואר", "As in Judges 8:18", "בתואר"],
  [73, 11, "וממיטב", "ובמיטב", ""],
  [73, 11, "ראוי", "ראוי לי", "\"it is right for me\""],
  [73, 20, "התבונה", "תבונה", ""],
@@ -11,7 +11,7 @@
  [74, 15, "מה הוא אשר", "מה אשר", ""],
  [74, 15, "עושיתי", "נטשתי", "\"that I left behind in secret\""],
  [74, 16, "ממשאלתיך", "ממשאליך", ""],
- [74, 16, "ובספר", "ובכפר", "\"and in this village\" (Kefar Hanan), for \"and in this book\"; the translation follows it"],
+ [74, 16, "ובכפר", "ובכפר", "\"and in this village\" (Kefar Hanan), for \"and in this book\"", "ובספר"],
  [74, 23, "ויקרא", "ויקראו", "\"they called\", for \"he called\""],
  [74, 29, "על הצרי", "את הצרי", ""],
  [75, 2, "הזה הוא", "הוא", "\"the drug\", for \"this drug\""],
