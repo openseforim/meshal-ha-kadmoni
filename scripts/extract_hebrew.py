@@ -12,11 +12,15 @@ Only the division may change. The letters, the vowel points, the signs over lett
 source: the check compares them all. Spaces, strokes, dots, | and { } are not compared (in the poems the print splits words
 between two columns: join them). [?X], a letter that is hard to see, stands as X, with a note.
 
-The parts are in scripts/config.py: PARTS and SPANS ((page, line) of the first and the last line; a line as the press counts it, after @PAGE)."""
+The parts are in scripts/config.py: STARTS (gate, page, line; a line as the press counts it, after @PAGE).
+The readings of the first edition, Brescia about 1491, are in data/brescia.json: {"NN": [[page, line, word of our text, reading of Brescia, note in English or ""], ...]};
+their notes count from NN501 ("B1" on the page), so they move no other note."""
 import csv
 import json
+import os
 import re
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -43,9 +47,13 @@ def source_lines():
     return out
 
 
+def bounds(num):
+    return C.STARTS[num][1:], C.STARTS[num + 1][1:] if num + 1 in C.STARTS else (999, 0)
+
+
 def span(num):
-    a, b = C.SPANS[num]
-    return [x for x in source_lines() if a <= (x[0], x[1]) <= b and x[2].strip()]
+    a, b = bounds(num)
+    return [x for x in source_lines() if a <= (x[0], x[1]) < b and x[2].strip()]
 
 
 def clean(t):
@@ -173,10 +181,10 @@ def notes_of(num, src, own, blocks, n, he, en):
     s_let = [(c, pl) for c, pl in src if LETTER.match(c)]
     o_let = [(c, pl) for c, pl in own if LETTER.match(c)]
     found, seen = [], set()
-    a, b = C.SPANS[num]
+    a, b = bounds(num)
     for p, line, kind, old, new, remark in ([*r, ""][:6] for r in rows):
         place = (int(p), int(line))
-        if not a <= place <= b:
+        if not a <= place < b:
             continue
         idx = [k for k, x in enumerate(s_let) if x[1] == place]
         want = "".join(LETTER.findall(clean(new)))
@@ -203,7 +211,30 @@ def notes_of(num, src, own, blocks, n, he, en):
         n += 1
         he[n], en[n] = h, e
         blocks[at[0]].setdefault("calls", []).append([at[1], n])
+    n, more = num * 1000 + 500, []
+    for p, line, word, bres, note in json.loads((ROOT / "data" / "brescia.json").read_text(encoding="utf-8")).get(f"{num:02d}", []):
+        idx = [k for k, x in enumerate(s_let) if x[1] == (p, line)]
+        text, want = "".join(s_let[k][0] for k in idx), "".join(LETTER.findall(word))
+        if not want or text.count(want) != 1:
+            sys.exit(f"brescia.json, part {num}: {word} stands {text.count(want) if want else 0} times in p. {p} line {line} (wanted: once; give more letters of the line)")
+        more.append((o_let[idx[0] + text.index(want) + len(want) - 1][1], f"דפוס ברישיה: {bres}", f"The first edition (Brescia, about 1491) has {bres}." + (f" {note.rstrip('.')}." if note else "")))
+    for at, h, en_ in sorted(more, key=lambda x: x[0]):
+        n += 1
+        he[n], en[n] = h, en_
+        blocks[at[0]].setdefault("calls", []).append([at[1], n])
     return n
+
+
+def put(f, text):
+    """Write in one step: many agents run this script at the same time."""
+    t = f.with_name(f"{f.name}.{os.getpid()}")
+    t.write_text(text, encoding="utf-8", newline="\n")
+    for k in range(20):
+        try:
+            return os.replace(t, f)
+        except PermissionError:
+            time.sleep(.3)
+    sys.exit(f"{f.name}: another program holds the file; run again")
 
 
 def main():
@@ -217,8 +248,9 @@ def main():
         if not (ROOT / "data" / f"part-{num:02d}.he.txt").exists():
             continue
         b, blocks, src, own = check(num)
-        bad |= b
         if b:
+            bad |= num <= C.LIVE        # a part in work that is not equal yet stops nobody else
+            print(f"part {num} is left out")
             continue
         n = notes_of(num, src, own, blocks, num * 1000, he, en)      # the notes of each part count from NN001: a part added later moves none
         act, scene = C.PARTS[num][2]
@@ -226,7 +258,7 @@ def main():
                  for x in blocks]
     if bad:
         sys.exit("nothing written")
-    dump = lambda name, d: (ROOT / "data" / name).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")  # noqa: E731
+    dump = lambda name, d: put(ROOT / "data" / name, json.dumps(d, ensure_ascii=False, indent=1) + "\n")  # noqa: E731
     dump("he_all.json", all_)
     dump("ed_notes.he.json", he)
     dump("ed_notes.en.json", en)

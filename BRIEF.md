@@ -39,6 +39,7 @@ When 1 is done: `py -3.13 -I scripts/extract_hebrew.py </dev/null` writes the He
   `py -3.13 -I "C:\Users\ezrab\Ezra Brandt\Claude\judaica\tools\corpus_find.py" "<words>" [--in Bavli] </dev/null` for the Talmud, Midrash and Maimonides (`--batch <file>` for many). None from memory.
 - A strange phrase is first a quotation, then an error: search before you call it a misprint. The Hebrew follows one worn copy of a print of about 1546, where ה/ח, ב/כ, ד/ר, ו/י look alike. Where you think that another letter
   was meant, keep the Hebrew, translate the sense, and say so in a ⚠ note (and in your report, with page and line: the press wants to hear of it).
+- The first edition (Brescia, about 1491): `py -3.13 -X utf8 scripts/print_page.py brescia <page> <out.png>`; which page: `reports\brescia-map.md`. For reading only.
 - Raphael Loewe's English translation (Littman, 2004) is in copyright: do not look for it, and do not use wording that you remember from it.
 
 ## Work rules

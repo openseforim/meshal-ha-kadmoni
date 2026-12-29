@@ -1,4 +1,6 @@
 """Settings of the Meshal ha-Kadmoni reader, used by build_site.py and extract_hebrew.py."""
+import json
+from pathlib import Path
 
 SLUG = "meshal-ha-kadmoni"
 TITLE_HE = "משל הקדמוני"
@@ -20,16 +22,16 @@ WORDS = 47854                   # words of the whole text (for "about N% of the 
 GATES = {0: "Title page and preface", 1: "Gate 1: Reason and Wisdom", 2: "Gate 2: Repentance", 3: "Gate 3: Good Counsel",
          4: "Gate 4: Humility", 5: "Gate 5: The Fear of God"}
 
+# the first line of each part in the press's file: number: (gate, page, line), a line as the press counts it, after @PAGE. A part ends where the next one starts.
+STARTS = {1: (0, 8, 1), 2: (1, 11, 25), 3: (1, 14, 14), 4: (1, 17, 13), 5: (1, 22, 26), 6: (1, 28, 1), 7: (1, 32, 1),
+          8: (2, 36, 12), 9: (2, 41, 16), 10: (2, 44, 24), 11: (2, 48, 11), 12: (2, 53, 5), 13: (2, 58, 14), 14: (2, 62, 13),
+          15: (3, 66, 1), 16: (3, 69, 31), 17: (3, 73, 4), 18: (3, 76, 5),
+          19: (4, 81, 15), 20: (4, 86, 7), 21: (4, 89, 13), 22: (4, 94, 4), 23: (4, 97, 36), 24: (4, 100, 34),
+          25: (5, 103, 23), 26: (5, 108, 1), 27: (5, 112, 20), 28: (5, 115, 20), 29: (5, 119, 8), 30: (5, 124, 21), 31: (5, 129, 6), 32: (5, 132, 1)}
+LIVE = 4                        # the parts 1 to LIVE are built and published; the others are in work
+_TITLES = json.loads((Path(__file__).resolve().parents[1] / "data" / "titles.json").read_text(encoding="utf-8"))     # "05": [title, subtitle]
 # number: (title, subtitle, first (gate, part), last (gate, part))
-PARTS = {
-    1: ("Title page, opening poem and preface", "Why the author wrote a Hebrew book of fables, and the plan of its five gates", (0, 1), (0, 1)),
-    2: ("The author's introduction", "In praise of the Creator; Isaac's lost years, his repentance, and the battle of the poems", (1, 2), (1, 2)),
-    3: ("Gate 1: the sage who played the fool", "The objector attacks wisdom, with the tale of a starving sage of Zoan and his king", (1, 3), (1, 3)),
-    4: ("Gate 1: the lion, the fox and the deer", "The author answers with a fable: the council of the animals, the fox's report and his confession",
-        (1, 4), (1, 4)),
-}
-# the first and the last line of each part in the press's file: (page, line), a line as the press counts it, after @PAGE
-SPANS = {1: ((8, 1), (11, 24)), 2: ((11, 25), (14, 13)), 3: ((14, 14), (17, 12)), 4: ((17, 13), (22, 25))}
+PARTS = {k: (*_TITLES.get(f"{k:02d}", [f"{GATES[g]} (part {k})", ""]), (g, k), (g, k)) for k, (g, _, _) in STARTS.items()}
 PLAN = "Next: the rest of Gate 1, then Gates 2 to 5."
 
 BEFORE = """<i>Meshal ha-Kadmoni</i> ("The Fable of the Ancient One") is a book of Hebrew fables in rhymed prose, with poems and pictures, by Isaac ibn Sahula of

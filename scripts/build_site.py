@@ -47,6 +47,12 @@ def add_pictures(t, stem, docs):
     return t
 
 
+def num_of(n):
+    """The number of a note on the page: 3 for 5003; B3 for 5503, a reading of the Brescia edition."""
+    n = int(n) % 1000
+    return f"B{n - 500}" if n > 500 else str(n)
+
+
 class Builder(play.Builder):
     def fmt_en(self, text):
         return re.sub(r"\*([^*<>]+)\*", r"<i>\1</i>", super().fmt_en(text))
@@ -67,9 +73,9 @@ class Builder(play.Builder):
             t = re.sub(r'data-scan-img="scans/p(\d+)\.jpg" data-scan-label="p\. (\d+)"',
                        lambda m: f'data-scan-img="{C.SCAN_IMG.format(int(m[1]))}" data-scan-label="image {m[2]}"', t)
             t = re.sub(r'(<a class="pg"[^>]*>)p\. (\d+)</a>', r"\1image \2</a>", t)
-            t = re.sub(r'(class="ed" href="#e)(\d+)("[^>]*>)\d+</a>', lambda m: f"{m[1]}{m[2]}{m[3]}{int(m[2]) % 1000}</a>", t)
-            t = re.sub(r'(<a class="back" href="#c\d+"[^>]*><b>)(\d+)</b>', lambda m: f"{m[1]}{int(m[2]) % 1000}</b>", t)
-            t = re.sub(r"note (\d+) on the print", lambda m: f"note {int(m[1]) % 1000} on the print", t)
+            t = re.sub(r'(class="ed" href="#e)(\d+)("[^>]*>)\d+</a>', lambda m: f"{m[1]}{m[2]}{m[3]}{num_of(m[2])}</a>", t)
+            t = re.sub(r'(<a class="back" href="#c\d+"[^>]*><b>)(\d+)</b>', lambda m: f"{m[1]}{num_of(m[2])}</b>", t)
+            t = re.sub(r"note (\d+) on the print", lambda m: f"note {num_of(m[1])} on the print", t)
             t = t.replace("<h2>Uncertain renderings</h2>", "<h2>Uncertain renderings and word plays</h2>")
             f.write_text(add_pictures(t, f.stem, self.docs), encoding="utf-8")
         return n
@@ -87,4 +93,6 @@ class Builder(play.Builder):
 B = Builder(ROOT, C)
 
 if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        C.PARTS = {k: v for k, v in C.PARTS.items() if k <= C.LIVE}
     B.run()
