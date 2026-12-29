@@ -13,7 +13,7 @@ source: the check compares them all. Spaces, strokes, dots, | and { } are not co
 between two columns: join them). [?X], a letter that is hard to see, stands as X, with a note.
 
 The parts are in scripts/config.py: STARTS (gate, page, line; a line as the press counts it, after @PAGE).
-The readings of the first edition, Brescia about 1491, are in data/brescia.json: {"NN": [[page, line, word of our text, reading of Brescia, note in English or ""], ...]};
+The readings of the first edition, Brescia about 1491, are in data/brescia/NN.json: [[page, line, word of our text, reading of Brescia, note in English or ""], ...];
 their notes count from NN501 ("B1" on the page), so they move no other note."""
 import csv
 import json
@@ -211,12 +211,12 @@ def notes_of(num, src, own, blocks, n, he, en):
         n += 1
         he[n], en[n] = h, e
         blocks[at[0]].setdefault("calls", []).append([at[1], n])
-    n, more = num * 1000 + 500, []
-    for p, line, word, bres, note in json.loads((ROOT / "data" / "brescia.json").read_text(encoding="utf-8")).get(f"{num:02d}", []):
+    n, more, bf = num * 1000 + 500, [], ROOT / "data" / "brescia" / f"{num:02d}.json"
+    for p, line, word, bres, note in json.loads(bf.read_text(encoding="utf-8")) if bf.exists() else []:
         idx = [k for k, x in enumerate(s_let) if x[1] == (p, line)]
         text, want = "".join(s_let[k][0] for k in idx), "".join(LETTER.findall(word))
         if not want or text.count(want) != 1:
-            sys.exit(f"brescia.json, part {num}: {word} stands {text.count(want) if want else 0} times in p. {p} line {line} (wanted: once; give more letters of the line)")
+            sys.exit(f"brescia/{num:02d}.json: {word} stands {text.count(want) if want else 0} times in p. {p} line {line} (wanted: once; give more letters of the line)")
         more.append((o_let[idx[0] + text.index(want) + len(want) - 1][1], f"דפוס ברישיה: {bres}", f"The first edition (Brescia, about 1491) has {bres}." + (f" {note.rstrip('.')}." if note else "")))
     for at, h, en_ in sorted(more, key=lambda x: x[0]):
         n += 1
