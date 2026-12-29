@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this edition, please cite it as below."
+title: "Isaac ibn Sahula, Meshal ha-Kadmoni: reading edition with English translation"
+type: dataset
+authors:
+  - family-names: Brand
+    given-names: Ezra
+abstract: "Hebrew animal fables and debates in rhymed prose, Castile, about 1281: Hebrew with an English translation row by row. Row-aligned Hebrew and English; the Hebrew text of Baal Shem Tov House Press (CC BY-SA 4.0)."
+license: CC-BY-SA-4.0
+url: "https://openseforim.org/meshal-ha-kadmoni/"
+repository-code: "https://github.com/openseforim/meshal-ha-kadmoni"
+languages:
+  - eng
+  - heb
+keywords:
+  - "Judaica"
+  - "Hebrew"
+  - "digital humanities"
+  - "translation"
+  - "digital edition"
+  - "Isaac ibn Sahula"
+  - "Mashal ha-Kadmoni"
+  - "Hebrew fables"
+  - "maqama"
+  - "rhymed prose"
+  - "medieval Spain"
+  - "illustrated Hebrew books"

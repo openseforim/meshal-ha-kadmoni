@@ -1,0 +1,87 @@
+"""Settings of the Meshal ha-Kadmoni reader, used by build_site.py and extract_hebrew.py."""
+
+SLUG = "meshal-ha-kadmoni"
+TITLE_HE = "משל הקדמוני"
+PRESS = "https://baalshemtovhouse.com/manuscripts/mashal-hakadmoni-venice-1546"
+CREDIT = "Hebrew text: Baal Shem Tov House Press"
+SRC_LINK = (PRESS, CREDIT)
+BY_ID, BY_ANCHORS = None, {}    # not from Project Ben-Yehuda
+SCAN_ITEM = "https://hdl.loc.gov/loc.rbc/Rosenwald.0845"
+_IIIF = "https://tile.loc.gov/image-services/iiif/service:rbc:rbc0001:2020:2020rosen0845:{:04d}/full/%s,/0/default.jpg"
+SCAN, SCAN_IMG = _IIIF % 1600, _IIIF % 900     # image n of the Library's scan = @PAGE n of the press's file (three images compared)
+SCAN_TITLE = "image {page} of the scan of the Venice print: show the scan"
+PDF_OFFSET = 0
+SKIP_EMPTY = True
+PAGES, FIXES = {}, []           # the page starts are in data/part-NN.he.txt
+
+WORDS = 47854                   # words of the whole text (for "about N% of the work is done")
+GATES = {0: "Title page and preface", 1: "Gate 1: Reason and Wisdom", 2: "Gate 2: Repentance", 3: "Gate 3: Good Counsel",
+         4: "Gate 4: Humility", 5: "Gate 5: The Fear of God"}
+
+# number: (title, subtitle, first (gate, part), last (gate, part))
+PARTS = {
+    1: ("Title page, opening poem and preface", "Why the author wrote a Hebrew book of fables, and the plan of its five gates", (0, 1), (0, 1)),
+    2: ("The author's introduction", "In praise of the Creator; Isaac's lost years, his repentance, and the battle of the poems", (1, 2), (1, 2)),
+    3: ("Gate 1: the sage who played the fool", "The objector attacks wisdom, with the tale of a starving sage of Zoan and his king", (1, 3), (1, 3)),
+    4: ("Gate 1: the lion, the fox and the deer", "The author answers with a fable: the council of the animals, the fox's report and his confession",
+        (1, 4), (1, 4)),
+}
+# the first and the last line of each part in the press's file: (page, line), a line as the press counts it, after @PAGE
+SPANS = {1: ((8, 1), (11, 24)), 2: ((11, 25), (14, 13)), 3: ((14, 14), (17, 12)), 4: ((17, 13), (22, 25))}
+PLAN = "Next: the rest of Gate 1, then Gates 2 to 5."
+
+BEFORE = """<i>Meshal ha-Kadmoni</i> ("The Fable of the Ancient One") is a book of Hebrew fables in rhymed prose, with poems and pictures, by Isaac ibn Sahula of
+Castile, who dates his turn to writing to 1281. It has five gates, on reason, repentance, good counsel, humility and the fear of God. In each gate an
+objector (<i>ha-makshe</i>) first speaks against the virtue and tells a tale to prove his point; then the author (<i>ha-meḥabber</i>) answers him with a tale of his
+own, in which the animals know the Bible and the Talmud. Nearly every line is built from words of the Bible."""
+
+ABOUT = """Isaac ibn Sahula wrote <i>Meshal ha-Kadmoni</i> in Castile. In the preface he says that Jews of his time took their pleasure in the tales of other
+nations, and that he wrote these fables to give them a Hebrew book of the same kind, drawn from the Bible and the Talmud."""
+
+INDEX_BODY = f"""<h2>The Hebrew text</h2>
+<ul>
+<li><b><a href="{PRESS}">{CREDIT}</a></b> (the edition of December 2026, CC BY-SA 4.0), used with the kind permission of the press. It follows
+one copy of the Venice print of about 1546: <a href="https://hdl.loc.gov/loc.rbc/Rosenwald.0845">Rosenwald 845</a> of the Library of
+Congress.</li>
+<li><b>Images of the print:</b> Library of Congress, Rare Book and Special Collections Division.</li>
+<li><b>Corrections.</b> A small number in the text is the call of a note on the print: a misprint that the press corrected, a letter that is hard to see,
+or a word that may be a misprint and stands as printed.</li>
+<li><b>Pictures.</b> The words above a woodcut have a row of their own. "Image 14" is the start of an image of the scan, and shows the page with its woodcut.</li>
+</ul>
+
+<h2>Method</h2>
+<ul>
+<li><b>Rows.</b> The print runs on, with slanted strokes between many of the rhymed clauses. One row here is a pair or a small group of clauses. The division into
+rows is ours. In the poems the print divides words between two columns; they are joined here.</li>
+<li><b>English.</b> Close to the Hebrew, row for row; rhyme and meter are not kept.</li>
+<li><b>Biblical and rabbinic phrases.</b> References in gray brackets identify them; each was checked against the Hebrew or Aramaic text. Verse numbers are
+those of the Hebrew Bible.</li>
+<li><b>Uncertain renderings</b> and word plays have the mark ⚠ and a note at the end of the page.</li>
+<li><b>Translator.</b> The translation is by Claude (Anthropic), directed and reviewed by Ezra Brand.</li>
+</ul>"""
+
+WORK = {"schema": 1, "slug": SLUG, "order": 29, "kind": "translation",
+        "title": "Isaac ibn Sahula, *Meshal ha-Kadmoni*", "short_title": "*Meshal ha-Kadmoni*",
+        "title_he": TITLE_HE, "author": "Isaac ibn Sahula (13th century)", "source_lang": "Hebrew",
+        "status_label": "In progress · preface, introduction and the first half of Gate 1",
+        "start": "part-01.html", "start_label": "Preface",
+        "summary": "Hebrew animal fables and debates in rhymed prose, Castile, about 1281: Hebrew with an English translation row by row.",
+        "base_edition": {"label": "Venice, about 1546 (Library of Congress, Rosenwald 845); Hebrew text: Baal Shem Tov House Press (2026)", "scan_url": SCAN_ITEM},
+        "method": "Row-aligned Hebrew and English; the Hebrew text of Baal Shem Tov House Press (CC BY-SA 4.0).",
+        "cite": "Isaac ibn Sahula, *Meshal ha-Kadmoni*, Hebrew text (Baal Shem Tov House Press) with English translation, ed. Ezra Brand. Open Seforim",
+        "url": "https://openseforim.org/meshal-ha-kadmoni/",
+        "repo": "https://github.com/openseforim/meshal-ha-kadmoni",
+        "text_credit": {"label": CREDIT, "url": PRESS},
+        "licence": {"name": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}}
+
+# --- the names and lines of the pages (read by the build kit's builder, oskit.play) ---
+SHORT = "Ibn Sahula, Meshal ha-Kadmoni"
+TITLE_HTML = "Isaac ibn Sahula, <i>Meshal ha-Kadmoni</i>"
+SUBTITLE = "The Fable of the Ancient One: Hebrew fables in rhymed prose, with an English translation row by row"
+BACKGROUND_BLURB = "Isaac ibn Sahula and his book: the author, the form, the world of the fables, the prints and their pictures"
+ED_NOTE = "note {n} on the print"
+ED_HEAD = "Notes on the Venice print"
+PART_ABOUT = f"""{{n}} rows. <a href="{PRESS}">{CREDIT}</a> (CC BY-SA 4.0), after the Venice print of about 1546. One row is a pair or a small group of
+rhymed clauses. References in <span class="ref">[gray brackets]</span> are the translator's identifications of biblical and rabbinic phrases, each checked against
+the source. <a class="warn" href="#notes">⚠</a> marks an uncertain rendering or a word play. A small number is the call of a note on the print.
+"Image 14" is the start of an image of the scan."""

@@ -1,0 +1,68 @@
+"""Build the Meshal ha-Kadmoni reader: docs/part-NN.html, docs/index.html, docs/work.json.
+
+Usage: py -3.13 -I scripts/build_site.py              the whole reader
+       py -3.13 -I scripts/build_site.py --show NN    print the Hebrew of part NN as the build sees it
+       py -3.13 -I scripts/build_site.py --check NN   check part NN (counts, note calls, ⚠ marks); writes no file
+The builder is in the build kit (openseforim/kit, module oskit.play: its first lines describe the files in data/ and the settings).
+The gates are its "acts" and the parts its "scenes". The Hebrew comes from scripts/extract_hebrew.py: run that first.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import config as C  # noqa: E402
+from oskit import play  # noqa: E402
+
+
+def percent_done():
+    """The share of the work that is done, in words of the Hebrew."""
+    he = json.loads((ROOT / "data" / "he_all.json").read_text(encoding="utf-8"))
+    done = {C.PARTS[k][2] for k in C.PARTS if (ROOT / "data" / f"part-{k:02d}.en.txt").exists()}
+    n = sum(len(t.replace("/", " ").split()) for b in he if (b["act"], b["scene"]) in done for t in b["lines"])
+    return round(100 * n / C.WORDS)
+
+
+class Builder(play.Builder):
+    def fmt_en(self, text):
+        return re.sub(r"\*([^*<>]+)\*", r"<i>\1</i>", super().fmt_en(text))
+
+    def verse_label(self, h, n, page):
+        return f"Part {h['scene']}, row {n} (image {page})"
+
+    def block_label(self, h, kind, page):
+        return f"Part {h['scene']}, {'words of a picture' if kind == 'stage' else 'heading'} (image {page})"
+
+    def part_page(self, num, *args, **kw):
+        n = super().part_page(num, *args, **kw)
+        f = self.docs / f"part-{num:02d}.html"
+        if kw.get("write", True):
+            t = f.read_text(encoding="utf-8")
+            poems = iter([h["poem"] for h in self.hebrew_blocks(*C.PARTS[num][2:])])
+            t = re.sub(r'<section class="blk (\w+)', lambda m: f'<section class="blk {m[1]}{" poem" if next(poems) else ""}', t)
+            t = re.sub(r'data-scan-img="scans/p(\d+)\.jpg" data-scan-label="p\. (\d+)"',
+                       lambda m: f'data-scan-img="{C.SCAN_IMG.format(int(m[1]))}" data-scan-label="image {m[2]}"', t)
+            t = re.sub(r'(<a class="pg"[^>]*>)p\. (\d+)</a>', r"\1image \2</a>", t)
+            t = re.sub(r'(class="ed" href="#e)(\d+)("[^>]*>)\d+</a>', lambda m: f"{m[1]}{m[2]}{m[3]}{int(m[2]) % 1000}</a>", t)
+            t = re.sub(r'(<a class="back" href="#c\d+"[^>]*><b>)(\d+)</b>', lambda m: f"{m[1]}{int(m[2]) % 1000}</b>", t)
+            t = re.sub(r"note (\d+) on the print", lambda m: f"note {int(m[1]) % 1000} on the print", t)
+            t = t.replace("<h2>Uncertain renderings</h2>", "<h2>Uncertain renderings and word plays</h2>")
+            f.write_text(t, encoding="utf-8")
+        return n
+
+    def index_page(self):
+        keep, C.PLAN = C.PLAN, f"{C.PLAN} About {percent_done()}% of the work is done, counted in words."
+        super().index_page()
+        C.PLAN = keep
+        f = self.docs / "index.html"
+        t = f.read_text(encoding="utf-8")
+        assert t.count("<article>") == 1
+        f.write_text(t.replace("<article>", f"<article>\n<h2>Before you read</h2>\n<p>{C.BEFORE}</p>"), encoding="utf-8")
+
+
+B = Builder(ROOT, C)
+
+if __name__ == "__main__":
+    B.run()
