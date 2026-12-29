@@ -67,7 +67,7 @@ Five complete manuscripts, all of the 15th century, from Germany and northern It
 | Manuscript | Place and date | Images |
 |---|---|---|
 | Oxford, Bodleian, MS Opp. 154 | Germany, 1450 | open, CC BY-NC 4.0: [IIIF manifest](https://iiif.bodleian.ox.ac.uk/iiif/manifest/01a40a94-935f-4dbb-a535-0bb74c397d2a.json); 59 leaves ([Biblissima record](https://iiif.biblissima.fr/collections/manifest/731f381c1709ed68b7d422cb934add70496aa0cf), opened) |
-| Munich, BSB, Cod. hebr. 107 | Germany, before 1458 (Biblissima: about 1450) | open, CC BY-NC-SA 4.0: [IIIF manifest](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00034081/manifest); 204 leaves ([Biblissima record](https://iiif.biblissima.fr/collections/manifest/7f67afb403a7e79b73db20a052dd4097dd22c25f), opened) |
+| Munich, BSB, Cod. hebr. 107 | Germany, before 1458 (Biblissima: about 1450) | open, Public Domain Mark 1.0 (the manifest on disk): [IIIF manifest](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00034081/manifest); 204 leaves ([Biblissima record](https://iiif.biblissima.fr/collections/manifest/7f67afb403a7e79b73db20a052dd4097dd22c25f), opened) |
 | Oxford, Bodleian, MS Can. (Or.) 59 | Italy, 1470-1480 | on the Ktiv site of the National Library of Israel (Offenberg) |
 | Jerusalem, Israel Museum, 180/51 (Rothschild Miscellany) | Italy, 1470-1480 | not on Ktiv (Offenberg) |
 | Milan, Ambrosiana, X 112 sup. | Italy, 1483 | not on Ktiv (Offenberg) |
