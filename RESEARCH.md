@@ -76,7 +76,7 @@ The two manifests were not opened themselves; their addresses are from the Bibli
 
 ## 4. Other early prints
 
-- **Brescia, Gershom Soncino, about 1491**: the first edition, with woodcuts (Offenberg; Sotheby's; [In geveb](https://ingeveb.org/articles/the-dangers-of-being-without-a-frame), all opened). ISTC ii00175700 (site did not answer).
+- **Brescia, Gershom Soncino, about 1491**: the first edition, with woodcuts (Offenberg; Sotheby's; [In geveb](https://ingeveb.org/articles/the-dangers-of-being-without-a-frame), all opened). ISTC ii00175700 (site did not answer). Two complete copies are on disk since 29-Dec-2026: Florence, Biblioteca Nazionale Centrale, Magl. 22.B.6.32 and Magl. M.6.27 (184 images each, from the last page to the first). The images are marked "Early European Books, Copyright © 2011 ProQuest LLC": for comparison only, not to be shown. The opening poem begins אנוש שלח תשורת חן, the word that is torn away in the Venice copy.
   The National Library of Israel's blog calls it the first printed Hebrew book with pictures (search result; reported also by Hebrew Wikipedia, opened).
 - **Second Soncino edition, about 1497** (In geveb, Sotheby's: "Italy, ca. 1497"). ISTC ii00175800: "Italy, about 1497", or perhaps Fano about 1505 (search result). **The place Barco was not
   confirmed**: the [Jewish Encyclopedia's list of incunabula](https://www.jewishencyclopedia.com/articles/8101-incunabula) (opened) does not name the book under Barco. Say "a second Soncino edition, about 1497".
