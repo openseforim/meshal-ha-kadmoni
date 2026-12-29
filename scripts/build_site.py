@@ -20,14 +20,6 @@ import config as C  # noqa: E402
 from oskit import play  # noqa: E402
 
 
-def percent_done():
-    """The share of the work that is done, in words of the Hebrew."""
-    he = json.loads((ROOT / "data" / "he_all.json").read_text(encoding="utf-8"))
-    done = {C.PARTS[k][2] for k in C.PARTS if (ROOT / "data" / f"part-{k:02d}.en.txt").exists()}
-    n = sum(len(t.replace("/", " ").split()) for b in he if (b["act"], b["scene"]) in done for t in b["lines"])
-    return round(100 * n / C.WORDS)
-
-
 def print_picture_rows(t):
     """For scripts/merge_parts.py: the ID, the image number and the words of each row with the words of a picture."""
     for m in re.finditer(r'<div class="row" id="(h\d+)" data-label="[^"]*words of a picture[^"]*">.*?<p class="en">(.*?)</p>.*?</div>', t):
@@ -99,9 +91,7 @@ class Builder(play.Builder):
         return n
 
     def index_page(self):
-        keep, C.PLAN = C.PLAN, f"{C.PLAN} About {percent_done()}% of the work is done, counted in words." if C.LIVE < max(C.STARTS) else C.PLAN
         super().index_page()
-        C.PLAN = keep
         f = self.docs / "index.html"
         t = f.read_text(encoding="utf-8")
         assert t.count("<article>") == 1
@@ -119,6 +109,4 @@ if __name__ == "__main__":
             sys.stdout.reconfigure(encoding="utf-8")
             B.part_page(int(sys.argv[2]), *notes)
         sys.exit()
-    if len(sys.argv) == 1:
-        C.PARTS = {k: v for k, v in C.PARTS.items() if k <= C.LIVE}
     B.run()
