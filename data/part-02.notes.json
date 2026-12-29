@@ -21,19 +21,19 @@
  },
  "6": {
   "he": "דֵי … יַהְלוֹמָיו",
-  "note": "The Hebrew text marks a gap here. The meter is complete without another syllable, so perhaps nothing is lost."
+  "note": "The Hebrew text marks a gap here. The first edition has none, and the meter is complete: nothing is lost."
  },
  "7": {
   "he": "הַזְמַן חַיוֹט",
-  "note": "The line is obscure and the rendering uncertain. *Bigdo*, \"his garment\", can also be read \"when he betrays\"."
+  "note": "The Venice print has חיוט כבגדו לבדו, “a tailor, as his garment, him alone”, which gives no clear sense. We translate the first edition: היום בבגדו לכדו, “today has caught him by his garment”, as Potiphar's wife caught Joseph."
  },
  "8": {
   "he": "סכלו על סבלו",
-  "note": "In each of the four pairs the two words sound nearly alike: *sikhlo* and *sivlo*, *nivlo* and *nikhlo*, *tziro* and *shiro*, *shivro* and *sivro*."
+  "note": "In each of the four pairs the two words sound nearly alike: *sikhlo*, \"his folly\", and *sikhlo*, \"his reason\" (so the first edition; the Venice print has *sivlo*, \"his burden\"), *nivlo* and *nikhlo*, *tziro* and *shiro*, *shivro* and *sivro*."
  },
  "9": {
   "he": "למלכות והיצר",
-  "note": "Modeled on 2 Kings 25:27: in the thirty-seventh year of his exile King Jehoiachin is let out of prison. The evil impulse rules a man from birth, so the author seems to say that he was thirty-seven, and born about 1244. The print has \"of the reign and the impulse\"; we leave out the \"and\"."
+  "note": "Modeled on 2 Kings 25:27: in the thirty-seventh year of his exile King Jehoiachin is let out of prison. The evil impulse rules a man from birth, so the author seems to say that he was thirty-seven, and born about 1244. Both prints have \"of the reign and the impulse\"; we leave out the \"and\"."
  },
  "10": {
   "he": "ושכלי",
@@ -41,7 +41,7 @@
  },
  "11": {
   "he": "חַכְחִידוֹ",
-  "note": "The print has חכחידו, which is no word. We read הכחידו, \"to destroy him\"; the letters ח and ה look alike."
+  "note": "The Venice print has חכחידו, which is no word. The first edition has הכחידו, \"to destroy him\", and we translate that."
  },
  "12": {
   "he": "כְדוֹד",
@@ -57,19 +57,19 @@
  },
  "15": {
   "he": "ארבע מלאכים את החמשה",
-  "note": "Genesis has \"four kings (*melakhim*) against the five\"; here the word is *mal'akhim*, \"messengers\". The four seem to be the instruction, song, riddles and parables just named, the author's \"children\" below; the five, Goliath and his four chariots, below \"the five kings of Midian\"."
+  "note": "The first edition has \"four kings (*melakhim*) against the five\", as in Genesis, and we translate that; the Venice print has *mal'akhim*, \"messengers\". The four seem to be the instruction, song, riddles and parables just named, the author's \"children\" below; the five, Goliath and his four chariots, below \"the five kings of Midian\"."
  },
  "16": {
   "he": "מעלות השער",
-  "note": "The print has השער, \"the gate\". The verse has השחר, \"the dawn\", and we translate that."
+  "note": "The Venice print has השער, \"the gate\". The first edition has השחר, \"the dawn\", like the verse, and we translate that."
  },
  "17": {
   "he": "והצרה פרחה במחצם",
-  "note": "The print has במחצם, \"in their wound\". The rhyme and the verse about King Uzziah, on whose forehead leprosy broke out, ask for במצחם, \"on their foreheads\". *Tzarah*, \"trouble\", plays on *tzara'at*, \"leprosy\"."
+  "note": "The Venice print has במחצם, \"in their wound\". The first edition has במצחם, \"on their foreheads\", as the rhyme asks, and as in the verse about King Uzziah, on whose forehead leprosy broke out. *Tzarah*, \"trouble\", plays on *tzara'at*, \"leprosy\"."
  },
  "18": {
   "he": "אל איש אלדים",
-  "note": "The scene is not clear. We take the one who passes by, and does not recognize the author, to be the \"man of God\", since the text soon calls him \"the man\". Below, in \"he went out to him\", Isaac seems to go out to meet each sage."
+  "note": "The scene is not clear. We take the one who passes by, and does not recognize the author, to be the \"man of God\", since the text soon calls him \"the man\". Below, in \"they went out to him\", the sages seem to go out to Isaac."
  },
  "19": {
   "he": "ואחות צרים",

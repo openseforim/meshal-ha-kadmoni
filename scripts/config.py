@@ -47,6 +47,9 @@ INDEX_BODY = f"""<h2>The Hebrew text</h2>
 <li><b><a href="{PRESS}">{CREDIT}</a></b> (the edition of December 2026, CC BY-SA 4.0), used with the kind permission of the press. It follows
 one copy of the Venice print of about 1546: <a href="https://hdl.loc.gov/loc.rbc/Rosenwald.0845">Rosenwald 845</a> of the Library of
 Congress.</li>
+<li><b>The first edition</b>, Brescia, about 1491. The notes with a B (B1, B2 …) give its readings where they change or confirm a word. They were read from the page
+images of two copies in the Biblioteca Nazionale Centrale, Florence (Magl. M.6.27 and Magl. 22.B.6.32). The Hebrew text on the page stays that of the Venice print; where the
+translation follows the first edition, the note says so.</li>
 <li><b>Images of the print.</b> The scan panel shows another copy of the same print, <a href="https://hebrewbooks.org/45890">HebrewBooks 45890</a>, because it is
 easier to read; a letter can look a little different there. The link above the panel opens the color image of the copy that the text follows: Library of Congress,
 Rare Book and Special Collections Division.</li>

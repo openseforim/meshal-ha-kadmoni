@@ -10,6 +10,7 @@ import json
 import re
 import struct
 import sys
+import tempfile
 from html import escape
 from pathlib import Path
 
@@ -25,6 +26,14 @@ def percent_done():
     done = {C.PARTS[k][2] for k in C.PARTS if (ROOT / "data" / f"part-{k:02d}.en.txt").exists()}
     n = sum(len(t.replace("/", " ").split()) for b in he if (b["act"], b["scene"]) in done for t in b["lines"])
     return round(100 * n / C.WORDS)
+
+
+def print_picture_rows(t):
+    """For scripts/merge_parts.py: the ID, the image number and the words of each row with the words of a picture."""
+    for m in re.finditer(r'<div class="row" id="(h\d+)" data-label="[^"]*words of a picture[^"]*">.*?<p class="en">(.*?)</p>.*?</div>', t):
+        page = re.findall(r">image (\d+)</a>", t[:m.end()])[-1]
+        words = re.sub(r"<[^>]+>", "", m[2]).replace("\n", " ")
+        print(m[1], page, words, sep="\t")
 
 
 def add_pictures(t, stem, docs):
@@ -77,6 +86,8 @@ class Builder(play.Builder):
             t = re.sub(r'(<a class="back" href="#c\d+"[^>]*><b>)(\d+)</b>', lambda m: f"{m[1]}{num_of(m[2])}</b>", t)
             t = re.sub(r"note (\d+) on the print", lambda m: f"note {num_of(m[1])} on the print", t)
             t = t.replace("<h2>Uncertain renderings</h2>", "<h2>Uncertain renderings and word plays</h2>")
+            if "--rows" in sys.argv:
+                return print_picture_rows(t)
             f.write_text(add_pictures(t, f.stem, self.docs), encoding="utf-8")
         return n
 
@@ -93,6 +104,14 @@ class Builder(play.Builder):
 B = Builder(ROOT, C)
 
 if __name__ == "__main__":
+    if "--rows" in sys.argv:        # --rows NN: the rows with the words of a picture; writes nothing in docs
+        with tempfile.TemporaryDirectory() as d:
+            B.docs = Path(d)
+            notes = [json.loads((B.data / f"ed_notes.{x}.json").read_text(encoding="utf-8")) for x in ("he", "en")]
+            notes[1].update(B.extra["ed"])
+            sys.stdout.reconfigure(encoding="utf-8")
+            B.part_page(int(sys.argv[2]), *notes)
+        sys.exit()
     if len(sys.argv) == 1:
         C.PARTS = {k: v for k, v in C.PARTS.items() if k <= C.LIVE}
     B.run()
