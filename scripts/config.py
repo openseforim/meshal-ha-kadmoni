@@ -7,8 +7,10 @@ CREDIT = "Hebrew text: Baal Shem Tov House Press"
 SRC_LINK = (PRESS, CREDIT)
 BY_ID, BY_ANCHORS = None, {}    # not from Project Ben-Yehuda
 SCAN_ITEM = "https://hdl.loc.gov/loc.rbc/Rosenwald.0845"
-_IIIF = "https://tile.loc.gov/image-services/iiif/service:rbc:rbc0001:2020:2020rosen0845:{:04d}/full/%s,/0/default.jpg"
-SCAN, SCAN_IMG = _IIIF % 1600, _IIIF % 900     # image n of the Library's scan = @PAGE n of the press's file (three images compared)
+SCAN = "https://tile.loc.gov/image-services/iiif/service:rbc:rbc0001:2020:2020rosen0845:{:04d}/full/1600,/0/default.jpg"
+# image n of the Library's scan = @PAGE n of the press's file. The scan panel shows a clearer copy of the same print, HebrewBooks 45890, trimmed
+# (scripts/make_scans.py; page 1 of its PDF = image 8); the link above the panel opens the Library's color image.
+SCAN_IMG = "scans/p{:02d}.png"
 SCAN_TITLE = "image {page} of the scan of the Venice print: show the scan"
 PDF_OFFSET = 0
 SKIP_EMPTY = True
@@ -43,10 +45,12 @@ INDEX_BODY = f"""<h2>The Hebrew text</h2>
 <li><b><a href="{PRESS}">{CREDIT}</a></b> (the edition of December 2026, CC BY-SA 4.0), used with the kind permission of the press. It follows
 one copy of the Venice print of about 1546: <a href="https://hdl.loc.gov/loc.rbc/Rosenwald.0845">Rosenwald 845</a> of the Library of
 Congress.</li>
-<li><b>Images of the print:</b> Library of Congress, Rare Book and Special Collections Division.</li>
+<li><b>Images of the print.</b> The scan panel shows another copy of the same print, <a href="https://hebrewbooks.org/45890">HebrewBooks 45890</a>, because it is
+easier to read; a letter can look a little different there. The link above the panel opens the color image of the copy that the text follows: Library of Congress,
+Rare Book and Special Collections Division.</li>
 <li><b>Corrections.</b> A small number in the text is the call of a note on the print: a misprint that the press corrected, a letter that is hard to see,
 or a word that may be a misprint and stands as printed.</li>
-<li><b>Pictures.</b> The words above a woodcut have a row of their own. "Image 14" is the start of an image of the scan, and shows the page with its woodcut.</li>
+<li><b>Pictures.</b> The words above a woodcut have a row of their own. "Image 14" is the start of a page of the print, by the Library's number of the image; it shows the page with its woodcut.</li>
 </ul>
 
 <h2>Method</h2>
@@ -84,4 +88,4 @@ ED_HEAD = "Notes on the Venice print"
 PART_ABOUT = f"""{{n}} rows. <a href="{PRESS}">{CREDIT}</a> (CC BY-SA 4.0), after the Venice print of about 1546. One row is a pair or a small group of
 rhymed clauses. References in <span class="ref">[gray brackets]</span> are the translator's identifications of biblical and rabbinic phrases, each checked against
 the source. <a class="warn" href="#notes">⚠</a> marks an uncertain rendering or a word play. A small number is the call of a note on the print.
-"Image 14" is the start of an image of the scan."""
+"Image 14" is the start of a page of the print, by the number of the Library's image."""

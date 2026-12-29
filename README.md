@@ -24,8 +24,9 @@ Hebrew, and doubtful letters were compared with the images of the print.
 follows one copy of the Venice print of about 1546: Library of Congress, [Rosenwald 845](https://hdl.loc.gov/loc.rbc/Rosenwald.0845). It was read with the help of AI
 tools and tested. The reader has a note for each word that the press corrected, for letters that are hard to see, and for words that may be misprints. The rows are ours.
 
-**Images of the print:** Library of Congress, Rare Book and Special Collections Division. The reader shows them from the Library's own image server; "image 14" is the
-Library's number of the image.
+**Images of the print:** the scan panel shows another copy of the same print, [HebrewBooks 45890](https://hebrewbooks.org/45890), trimmed (`docs/scans/`), because it
+is easier to read. The link above the panel opens the color image of the copy that the text follows: Library of Congress, Rare Book and Special Collections Division.
+"Image 14" is the Library's number of the image.
 
 ## Corrections
 
@@ -42,6 +43,7 @@ Text and translation: CC BY-SA 4.0. Please keep the credit line of the Hebrew te
 | `scripts/extract_hebrew.py` | the source in `source/` and the rows in `data/part-NN.he.txt` → `data/he_all.json` and the notes on the print; `--check NN` compares every letter with the source |
 | `scripts/config.py`, `scripts/build_site.py` | settings, build (`oskit.play` of the [build kit](https://github.com/openseforim/kit)); `--show NN`, `--check NN` |
 | `scripts/verses.py`, `scripts/serve_preview.py` | Bible references; local preview |
+| `scripts/make_scans.py` | the page images in `docs/scans/` from the PDF of HebrewBooks 45890 |
 | `BRIEF.md` | the rules for a part |
 
 The pages are built and published by GitHub Actions; `docs/*.html` and `docs/work.json` are not committed. The survey of the sources is in `RESEARCH.md`.
