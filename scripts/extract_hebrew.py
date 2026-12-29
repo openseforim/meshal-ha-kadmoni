@@ -217,12 +217,18 @@ def notes_of(num, src, own, blocks, n, he, en):
         text, want = "".join(s_let[k][0] for k in idx), "".join(LETTER.findall(word))
         if not want or text.count(want) != 1:
             sys.exit(f"brescia/{num:02d}.json: {word} stands {text.count(want) if want else 0} times in p. {p} line {line} (wanted: once; give more letters of the line)")
-        more.append((o_let[idx[0] + text.index(want) + len(want) - 1][1], f"דפוס ברישיה: {bres}", f"The first edition (Brescia, about 1491) has {bres}." + (f" {note.rstrip('.')}." if note else "")))
+        more.append((o_let[idx[0] + text.index(want) + len(want) - 1][1], f"דפוס ברישיה: {bres}", f"The first edition (Brescia, about 1491) has {bres}{said(note)}"))
     for at, h, en_ in sorted(more, key=lambda x: x[0]):
         n += 1
         he[n], en[n] = h, en_
         blocks[at[0]].setdefault("calls", []).append([at[1], n])
     return n
+
+
+def said(note):
+    """The note after the reading: `, “the esteemed way”; …` or `. As in …`"""
+    note = re.sub(r'"([^"]*)"', r"“\1”", note.strip().rstrip("."))
+    return f", {note}." if note.startswith("“") else f". {note}." if note else "."
 
 
 def put(f, text):

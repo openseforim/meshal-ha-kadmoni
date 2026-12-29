@@ -28,11 +28,11 @@ STARTS = {1: (0, 8, 1), 2: (1, 11, 25), 3: (1, 14, 14), 4: (1, 17, 13), 5: (1, 2
           15: (3, 66, 1), 16: (3, 69, 31), 17: (3, 73, 4), 18: (3, 76, 5),
           19: (4, 81, 15), 20: (4, 86, 7), 21: (4, 89, 13), 22: (4, 94, 4), 23: (4, 97, 36), 24: (4, 100, 34),
           25: (5, 103, 23), 26: (5, 108, 1), 27: (5, 112, 20), 28: (5, 115, 20), 29: (5, 119, 8), 30: (5, 124, 21), 31: (5, 129, 6), 32: (5, 132, 1)}
-LIVE = 4                        # the parts 1 to LIVE are built and published; the others are in work
+LIVE = 10                       # the parts 1 to LIVE are built and published; the others are in work
 _TITLES = json.loads((Path(__file__).resolve().parents[1] / "data" / "titles.json").read_text(encoding="utf-8"))     # "05": [title, subtitle]
 # number: (title, subtitle, first (gate, part), last (gate, part))
 PARTS = {k: (*_TITLES.get(f"{k:02d}", [f"{GATES[g]} (part {k})", ""]), (g, k), (g, k)) for k, (g, _, _) in STARTS.items()}
-PLAN = "Next: the rest of Gate 1, then Gates 2 to 5."
+PLAN = "Next: the rest of Gate 2, then Gates 3 to 5."
 
 BEFORE = """<i>Meshal ha-Kadmoni</i> ("The Fable of the Ancient One") is a book of Hebrew fables in rhymed prose, with poems and pictures, by Isaac ibn Sahula of
 Castile, who dates his turn to writing to 1281. It has five gates, on reason, repentance, good counsel, humility and the fear of God. In each gate an
@@ -72,7 +72,7 @@ those of the Hebrew Bible.</li>
 WORK = {"schema": 1, "slug": SLUG, "order": 29, "kind": "translation",
         "title": "Isaac ibn Sahula, *Meshal ha-Kadmoni*", "short_title": "*Meshal ha-Kadmoni*",
         "title_he": TITLE_HE, "author": "Isaac ibn Sahula (13th century)", "source_lang": "Hebrew",
-        "status_label": "In progress · preface, introduction and the first half of Gate 1",
+        "status_label": "In progress · Gate 1 and the first half of Gate 2",
         "start": "part-01.html", "start_label": "Preface",
         "summary": "Hebrew animal fables and debates in rhymed prose, Castile, about 1281: Hebrew with an English translation row by row.",
         "base_edition": {"label": "Venice, about 1546 (Library of Congress, Rosenwald 845); Hebrew text: Baal Shem Tov House Press (2026)", "scan_url": SCAN_ITEM},

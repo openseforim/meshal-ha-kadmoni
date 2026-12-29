@@ -45,7 +45,12 @@ for p in parts:                 # give the parts in order: the figures are taken
     first = tuple(C.STARTS[p][1:])[0]
     used = {x for k, v in pics.items() if k != f"part-{p:02d}" for x in v.values()}
     left, got = [x for x in figures if x not in used and int(x[1:].split("-")[0]) >= first], {}
-    for rid, page, words in (x.split("\t") for x in out.stdout.splitlines() if re.match(r"h\d+\t", x)):
+    rows = [x.split("\t") for x in out.stdout.splitlines() if re.match(r"h\d+\t", x)]
+    ids = {r[0] for r in rows}
+    for rid, page, words in rows:
+        if f"h{int(rid[1:]) + 1}" in ids:       # two rows of words, one picture: it stands after the second
+            got[rid] = ""
+            continue
         name = left.pop(0)      # the mark of a new image can stand after the row: the figure is on this image or on the next
         ok = int(name[1:].split("-")[0]) - int(page) in (0, 1)
         print("  ", rid, name, "" if ok else f"??? THE ROW IS ON IMAGE {page}", words[:70])

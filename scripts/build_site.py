@@ -39,16 +39,21 @@ def print_picture_rows(t):
 def add_pictures(t, stem, docs):
     """Put each woodcut under the row with its words (data/pictures.json: the ID of the row -> docs/figures/<name>.png)."""
     pics = json.loads((ROOT / "data" / "pictures.json").read_text(encoding="utf-8")).get(stem, {})
-    seen = []
+    seen, before = [], []
 
     def one(m):
         seen.append(m[2])
         if m[2] not in pics:
             sys.exit(f"{stem}: no picture in data/pictures.json for the words of a picture in row {m[2]}")
-        name = f"figures/{pics[m[2]]}.png"
-        w, h = struct.unpack(">II", (docs / name).read_bytes()[16:24])
         words = re.sub(r'<a class="(?:ed|warn)".*?</a>|<span class="ref">.*?</span>', "", m[3])
         words = " ".join(re.sub(r"<[^>]+>", "", words).replace(" :", ":").split())
+        if not pics[m[2]]:              # "": the words go on in the next row, and the picture stands there
+            before.append(words)
+            return m[1]
+        words = " ".join([*before, words])
+        before.clear()
+        name = f"figures/{pics[m[2]]}.png"
+        w, h = struct.unpack(">II", (docs / name).read_bytes()[16:24])
         return (f'{m[1]}\n<figure class="fig{" tall" if h > w else ""}"><img src="{name}" alt="Woodcut. {escape(words)}" width="{w}" height="{h}" loading="lazy"></figure>')
     t = re.sub(r'(<div class="row" id="(h\d+)" data-label="[^"]*words of a picture[^"]*">.*?<p class="en">(.*?)</p>.*?</div>)', one, t)
     if set(seen) != set(pics):
