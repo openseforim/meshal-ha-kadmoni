@@ -36,8 +36,8 @@ his own, and the objector gives in.
 1. **Wisdom.** The lion, the fox and the deer at the lion's court; the dog and the cow; the wolf, the fox and the bear.
 2. **Repentance.** The goat and the ram; the unfaithful wife; the penitent and his teacher; the hawk, the rooster and the partridge before the eagle.
 3. **Sound counsel.** The scribe and the worker; the mouse and the weasel; the miser and his guest.
-4. **Humility.** The rabbits and the greyhound; the dove and the raven, with the tale of a young man of Jerusalem who goes to Egypt to learn magic.
-5. **Fear of God.** The frog and the stork; the king and his astrologers; the ibex and the fawn.
+4. **Humility.** The rabbits and the greyhound; the dove and the raven, with the tale of a young man of Jerusalem who goes to Egypt to learn magic; the wise fish on the senses and on hypocrites.
+5. **Fear of God.** The frog and the stork; the king and his astrologers; the fawn and the wild goat, with the tale of a prince who teaches the shape of the earth and the heaven.
 
 The animals are Jews. They pray, quote the rabbis and are proud of their ancestors. The deer descends from Jeremiah, and the raven from the ravens that
 fed Elijah.
@@ -47,11 +47,13 @@ The tale of the young man in Egypt has a famous relative: the story of Don Yllá
 ## 4. Science and mysticism
 
 The speakers often stop to teach. There are lessons on the four elements, the powers of the soul, the brain, eyesight, the shape of the earth, and the
-paths of the sun and the moon, with diagrams. The fifth gate argues against astrology. The book ends with a short course on medicine, first for the body and
-then for the soul.
+paths of the sun and the moon, with diagrams. The lesson on the senses in the fourth gate follows al-Ghazali's *Maqasid al-falasifa*,
+often sentence by sentence. The fifth gate argues against astrology, partly in the words of Maimonides. The book ends with a short course on medicine, first for the body and
+then for the soul, and a chapter on the rank of the prophet, whose last lines are nearly the last page of the same work of al-Ghazali.
 
 It also has a place in the history of the *Zohar*. Ibn Sahula is the first writer known to quote the *Midrash ha-Ne'elam*, one of its oldest parts. The
-*Encyclopaedia Judaica* counts three quotations, and finds the outlook of the book closer to Maimonides than to the Kabbalah.
+*Encyclopaedia Judaica* counts three quotations, and finds the outlook of the book closer to Maimonides than to the Kabbalah. Two of them are easy to find here:
+the [man at his table](part-18.html) in the third gate and the world as a ball in [the fifth](part-30.html). A passage on the soul in [part 16](part-16.html) is as close to *Zohar Ḥadash*.
 
 ## 5. The pictures, the manuscripts and the prints
 

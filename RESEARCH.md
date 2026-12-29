@@ -155,7 +155,7 @@ The two manifests were not opened themselves; their addresses are from the Bibli
     *Zohar Ḥadash* was read only in Sefaria's text, not in a manuscript or an early print.
 
 ### Other sources that the translation met
-- **The ten senses (gate 4, 95-97, part 22):** the lesson of the wise fish follows al-Ghazali's *Maqasid al-falasifa*, often sentence by sentence (compared with the Arabic text of OpenITI, read as extracts).
+- **The ten senses (gate 4, 95-97, part 22):** the lesson of the wise fish follows al-Ghazali's *Maqasid al-falasifa*, often sentence by sentence (compared with the Arabic text of OpenITI, read as extracts). The end of the third chapter of the man of God (135, part 32: angel, prophet, sages, multitude) is nearly the last page of the same work.
 - **The diviners (114, part 27):** Maimonides, *Sefer ha-Mitzvot*, negative commandments 31 to 33, in rhyme.
 - **The purse left in trust (99-100, part 23):** a tale like no. 15 of Petrus Alfonsi's *Disciplina Clericalis*.
 - **The young man and the sorcerer of Egypt (87-93, parts 20-21):** an analogue of Don Yllán and the Dean of Santiago, no. 11 in Juan Manuel's *El Conde Lucanor* ([Wacks 2004](https://www.ehumanista.ucsb.edu/sites/secure.lsit.ucsb.edu.span.d7_eh/files/sitefiles/ehumanista/volume4/Wacks.pdf)).

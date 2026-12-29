@@ -99,7 +99,7 @@ class Builder(play.Builder):
         return n
 
     def index_page(self):
-        keep, C.PLAN = C.PLAN, f"{C.PLAN} About {percent_done()}% of the work is done, counted in words."
+        keep, C.PLAN = C.PLAN, f"{C.PLAN} About {percent_done()}% of the work is done, counted in words." if C.LIVE < max(C.STARTS) else C.PLAN
         super().index_page()
         C.PLAN = keep
         f = self.docs / "index.html"

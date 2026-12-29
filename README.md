@@ -34,6 +34,12 @@ objector speaks against a virtue, and the author answers him with a tale. Hebrew
 | 23 | Gate 4: the three kinds of hypocrites, and the purse left in trust | 97–100 | translated, reviewed |
 | 24 | Gate 4: the raven's fall and return | 100–103 | translated, reviewed |
 | 25 | Gate 5: the stork, the frog and the king's astrologers | 103–107 | translated, reviewed |
-| – | The rest | 108–135 | in work |
+| 26 | Gate 5: the four deaths of the king's son | 108–112 | translated, reviewed |
+| 27 | Gate 5: the end of the stork and the frog | 112–115 | translated, reviewed |
+| 28 | Gate 5: the fawn and the wild goat | 115–119 | translated, reviewed |
+| 29 | Gate 5: the prince teaches the form of the earth and the heaven | 119–124 | translated, reviewed |
+| 30 | Gate 5: the courses of the sun and the moon | 124–129 | translated, reviewed |
+| 31 | Gate 5: the prince's revenge, and peace with the objectors | 129–131 | translated, reviewed |
+| 32 | The end of the book: the man of God and his three chapters | 132–135 | translated, reviewed |
 
 The pages are built and published by GitHub Actions; `docs/*.html` and `docs/work.json` are not committed. The survey of the sources is in `RESEARCH.md`.
