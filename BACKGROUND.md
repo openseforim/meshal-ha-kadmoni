@@ -36,7 +36,7 @@ his own, and the objector gives in.
 1. **Wisdom.** The lion, the fox and the deer at the lion's court; the dog and the cow; the wolf, the fox and the bear.
 2. **Repentance.** The goat and the ram; the unfaithful wife; the penitent and his teacher; the hawk, the rooster and the partridge before the eagle.
 3. **Sound counsel.** The scribe and the worker; the mouse and the weasel; the miser and his guest.
-4. **Humility.** The hyrax and the starling; the dove and the raven, with the tale of a young man of Jerusalem who goes to Egypt to learn magic.
+4. **Humility.** The rabbits and the greyhound; the dove and the raven, with the tale of a young man of Jerusalem who goes to Egypt to learn magic.
 5. **Fear of God.** The frog and the stork; the king and his astrologers; the ibex and the fawn.
 
 The animals are Jews. They pray, quote the rabbis and are proud of their ancestors. The deer descends from Jeremiah, and the raven from the ravens that

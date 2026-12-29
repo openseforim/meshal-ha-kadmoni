@@ -87,6 +87,8 @@ class Builder(play.Builder):
             t = re.sub(r'data-scan-img="scans/p(\d+)\.jpg" data-scan-label="p\. (\d+)"',
                        lambda m: f'data-scan-img="{C.SCAN_IMG.format(int(m[1]))}" data-scan-label="image {m[2]}"', t)
             t = re.sub(r'(<a class="pg"[^>]*>)p\. (\d+)</a>', r"\1image \2</a>", t)
+            # the scan label stands before the Hebrew of the row, as in the other readers (owner, 29-Dec-2026)
+            t = re.sub(r'(<p class="he"[^>]*>)((?:(?!</p>).)*?)(<a class="pg"[^>]*>[^<]*</a>)', r"\1\3 \2", t)
             t = re.sub(r'(class="ed" href="#e)(\d+)("[^>]*>)\d+</a>', lambda m: f"{m[1]}{m[2]}{m[3]}{num_of(m[2])}</a>", t)
             t = re.sub(r'(<a class="back" href="#c\d+"[^>]*><b>)(\d+)</b>', lambda m: f"{m[1]}{num_of(m[2])}</b>", t)
             t = re.sub(r"note (\d+) on the print", lambda m: f"note {num_of(m[1])} on the print", t)

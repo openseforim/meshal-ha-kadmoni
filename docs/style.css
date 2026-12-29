@@ -127,7 +127,7 @@ html { scroll-padding-top: 7rem; }
 /* La-Yesharim Tehillah: "Part 1" inside the author's guide to the scenes */
 .blk.subhead { margin: .9em 0 .2em; }
 .blk.subhead .en, .blk.subhead .he { font-weight: 600; }
-.he a.pg { margin-right: .7em; }
+.he a.pg { margin: 0 0 0 .5em; }
 
 /* the woodcuts, under their words */
 figure.fig { margin: .6rem auto 1.6rem; max-width: 34rem; text-align: center; }
