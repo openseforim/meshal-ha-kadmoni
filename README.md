@@ -19,6 +19,16 @@ objector speaks against a virtue, and the author answers him with a tale. Hebrew
 | 8 | Gate 2: the ram and the he-goat of Damascus | 36–41 | translated, reviewed |
 | 9 | Gate 2: the pious husband betrayed, and the end of the ram | 41–44 | translated, reviewed |
 | 10 | Gate 2: the hawk, the rooster and the ascetic | 44–48 | translated, reviewed |
-| – | The rest | 48–135 | in work |
+| 11 | Gate 2: the robber who repented | 48–53 | translated, reviewed |
+| 12 | Gate 2: the rooster, the four humors and the king's two friends | 53–58 | translated, reviewed |
+| 13 | Gate 2: the hawk before the eagle | 58–62 | translated, reviewed |
+| 14 | Gate 2: the end of the hawk, and the birds' talk of thunder and the rainbow | 62–65 | translated, reviewed |
+| 15 | Gate 3: the worker, the scribe and the stones | 66–69 | translated, reviewed |
+| 16 | Gate 3: Ahitub and his four friends | 69–73 | translated, reviewed |
+| 17 | Gate 3: the miser and his guest | 73–76 | translated, reviewed |
+| 18 | Gate 3: Ahitub explains his parables | 76–81 | translated, reviewed |
+| 19 | Gate 4: the greyhound and the rabbits | 81–86 | translated, reviewed |
+| 20 | Gate 4: the dove and the raven | 86–89 | translated, reviewed |
+| – | The rest | 89–135 | in work |
 
 The pages are built and published by GitHub Actions; `docs/*.html` and `docs/work.json` are not committed. The survey of the sources is in `RESEARCH.md`.
