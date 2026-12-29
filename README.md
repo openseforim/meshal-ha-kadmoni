@@ -43,6 +43,7 @@ Text and translation: CC BY-SA 4.0. Please keep the credit line of the Hebrew te
 | `scripts/extract_hebrew.py` | the source in `source/` and the rows in `data/part-NN.he.txt` → `data/he_all.json` and the notes on the print; `--check NN` compares every letter with the source |
 | `scripts/config.py`, `scripts/build_site.py` | settings, build (`oskit.play` of the [build kit](https://github.com/openseforim/kit)); `--show NN`, `--check NN` |
 | `scripts/verses.py`, `scripts/serve_preview.py` | Bible references; local preview |
+| `scripts/make_figures.py`, `data/pictures.json` | the woodcuts in `docs/figures/`, cut out of the same PDF, and the row under which each one stands |
 | `scripts/make_scans.py` | the page images in `docs/scans/` from the PDF of HebrewBooks 45890 |
 | `BRIEF.md` | the rules for a part |
 

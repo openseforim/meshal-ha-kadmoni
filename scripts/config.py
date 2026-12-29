@@ -50,7 +50,7 @@ easier to read; a letter can look a little different there. The link above the p
 Rare Book and Special Collections Division.</li>
 <li><b>Corrections.</b> A small number in the text is the call of a note on the print: a misprint that the press corrected, a letter that is hard to see,
 or a word that may be a misprint and stands as printed.</li>
-<li><b>Pictures.</b> The words above a woodcut have a row of their own. "Image 14" is the start of a page of the print, by the Library's number of the image; it shows the page with its woodcut.</li>
+<li><b>Pictures.</b> The words above a woodcut have a row of their own, and the woodcut stands under it, cut out of HebrewBooks 45890 and straightened. "Image 14" is the start of a page of the print, by the Library's number of the image; it shows the whole page.</li>
 </ul>
 
 <h2>Method</h2>

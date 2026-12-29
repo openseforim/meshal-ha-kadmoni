@@ -8,7 +8,9 @@ The gates are its "acts" and the parts its "scenes". The Hebrew comes from scrip
 """
 import json
 import re
+import struct
 import sys
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +25,26 @@ def percent_done():
     done = {C.PARTS[k][2] for k in C.PARTS if (ROOT / "data" / f"part-{k:02d}.en.txt").exists()}
     n = sum(len(t.replace("/", " ").split()) for b in he if (b["act"], b["scene"]) in done for t in b["lines"])
     return round(100 * n / C.WORDS)
+
+
+def add_pictures(t, stem, docs):
+    """Put each woodcut under the row with its words (data/pictures.json: the ID of the row -> docs/figures/<name>.png)."""
+    pics = json.loads((ROOT / "data" / "pictures.json").read_text(encoding="utf-8")).get(stem, {})
+    seen = []
+
+    def one(m):
+        seen.append(m[2])
+        if m[2] not in pics:
+            sys.exit(f"{stem}: no picture in data/pictures.json for the words of a picture in row {m[2]}")
+        name = f"figures/{pics[m[2]]}.png"
+        w, h = struct.unpack(">II", (docs / name).read_bytes()[16:24])
+        words = re.sub(r'<a class="(?:ed|warn)".*?</a>|<span class="ref">.*?</span>', "", m[3])
+        words = " ".join(re.sub(r"<[^>]+>", "", words).replace(" :", ":").split())
+        return (f'{m[1]}\n<figure class="fig{" tall" if h > w else ""}"><img src="{name}" alt="Woodcut. {escape(words)}" width="{w}" height="{h}" loading="lazy"></figure>')
+    t = re.sub(r'(<div class="row" id="(h\d+)" data-label="[^"]*words of a picture[^"]*">.*?<p class="en">(.*?)</p>.*?</div>)', one, t)
+    if set(seen) != set(pics):
+        sys.exit(f"{stem}: data/pictures.json names rows that are not the words of a picture: {sorted(set(pics) - set(seen))}")
+    return t
 
 
 class Builder(play.Builder):
@@ -49,7 +71,7 @@ class Builder(play.Builder):
             t = re.sub(r'(<a class="back" href="#c\d+"[^>]*><b>)(\d+)</b>', lambda m: f"{m[1]}{int(m[2]) % 1000}</b>", t)
             t = re.sub(r"note (\d+) on the print", lambda m: f"note {int(m[1]) % 1000} on the print", t)
             t = t.replace("<h2>Uncertain renderings</h2>", "<h2>Uncertain renderings and word plays</h2>")
-            f.write_text(t, encoding="utf-8")
+            f.write_text(add_pictures(t, f.stem, self.docs), encoding="utf-8")
         return n
 
     def index_page(self):
