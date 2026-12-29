@@ -137,9 +137,29 @@ The two manifests were not opened themselves; their addresses are from the Bibli
 - Ibn Sahula is the first known writer to quote the *Midrash ha-Ne'elam*, part of the Zohar ([Encyclopaedia Judaica, "Moses de Leon"](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/moses-ben-shem-tov-de-leon), opened).
   The book quotes it three times, though its outlook is nearer to Maimonides than to the Kabbalah (same work, "Sahula"). He knew parts of it five years before Moses de León's first book, and called it "Yerushalmi" (Offenberg n. 2).
 - Moses de León later gave one of his own works the same title (Encyclopaedia Judaica, "Moses de Leon").
-- **A find in our text, for the translator (124:21-34, gate 5).** After "our rabbis have already explained it, and this is the wording" comes a passage in the names of R. Eliezer, R. Isaac ben Guria, R. Simeon and R. Judah, partly in Aramaic: villages where it is light when it
-  should be night; "a book of Samuel the elder, from the books of Adam"; and "the world is a sphere like a ball" (גלגל הוא עלמא כהאי כדורא). The nearest text on disk is *Zohar Ḥadash*, Bereshit 616-618 ("the world is round like this ball ... it grows dark for us and light for those who live below us";
-  R. Simeon, R. Yose, "Rabbi"), and next *Zohar* Vayikra 22:8 (Sefaria's count). It is not a word-for-word match, and the search found the passage in no other work. It looks like one of the three quotations. Which passages Scholem counts was not verified.
+- **What the comparison of the texts gave (29-Dec-2026), and what scholarship has.** Places are image:line of the Venice print; *Zohar Ḥadash* (ZḤ) in Sefaria's count. "Not found" means: not in the literature that could be opened. It does not mean new.
+
+  | Our place | Parallel in the *Midrash ha-Ne'elam* | Closeness | In the literature |
+  |---|---|---|---|
+  | 71:36-72:7, the soul of reason and the soul in the heart (part 16) | ZḤ, Bereshit 317-318 | the second saying almost word for word (33 of 43 words), the first looser (43 of 79) | not found |
+  | 78:32-79:14, the man at his table (part 18) | ZḤ, Lekh Lekha 41-44 | the same words in the same order, with rhymes added | known: Baer, *Toledot ha-Yehudim bi-Sefarad ha-Notzrit*, 2nd ed. 1959, p. 509 n. 61a (so Bar-Asher); Loewe 2004, p. 403 n. 90 and pp. 746-747 |
+  | 79:15, Elisha ben Avuyah (part 18) | ZḤ, Lekh Lekha 45 | the same words, half of them turned from Aramaic into Hebrew | not found |
+  | 81:3, Melchizedek offers the souls of the righteous (part 18) | ZḤ, Lekh Lekha 52 | one phrase; the rest is the same idea | not found |
+  | 124:25-34, the world as a ball, day and night (part 30) | a passage kept in Cambridge MS Add. 1023; ZḤ, Bereshit 616-618 and *Zohar* Vayikra 22:8 are only related texts | not compared with the manuscript | known, the classic case: Scholem, *Tarbiz* 3 (1932), 181-183, and *Major Trends*, lecture 5; Loewe, pp. 662-664 and 760 |
+
+  - The first saying of that last passage (124:22-24) is *Pirkei de-Rabbi Eliezer* 6 (Loewe, p. 662 n. 135).
+  - A. Bar-Asher, [*Kobez al Yad* 26 (2018), pp. 6-7](https://www.magnespress.co.il/api/magnes/book/4172/preview), counts three complete quotations that are identified (Scholem's and two of Baer's) and adds a possible fourth: the three forms of the soul (our 25:27-29).
+    He does not say which is the second of Baer's. It may be our first row.
+  - 53:22 (Proverbs 27:2) and *Zohar* Balak 11:4 read the verse in a like way, but the Zohar rejects the reading. A likeness only.
+  - **To be read before anyone calls the "not found" rows new:** Baer 1959, p. 509 n. 61a; N. Wolski, "Moses de León and Midrash ha-Ne'elam", *Kabbalah* 34 (2016), 27-31; Scholem 1932 and 1945/46 (Louis Ginzberg Jubilee Volume, 425-446); R. Refael-Vivante, *Matmon Meshalim* (2017). None of them could be opened.
+    *Zohar Ḥadash* was read only in Sefaria's text, not in a manuscript or an early print.
+
+### Other sources that the translation met
+- **The ten senses (gate 4, 95-97, part 22):** the lesson of the wise fish follows al-Ghazali's *Maqasid al-falasifa*, often sentence by sentence (compared with the Arabic text of OpenITI, read as extracts).
+- **The diviners (114, part 27):** Maimonides, *Sefer ha-Mitzvot*, negative commandments 31 to 33, in rhyme.
+- **The purse left in trust (99-100, part 23):** a tale like no. 15 of Petrus Alfonsi's *Disciplina Clericalis*.
+- **The young man and the sorcerer of Egypt (87-93, parts 20-21):** an analogue of Don Yllán and the Dean of Santiago, no. 11 in Juan Manuel's *El Conde Lucanor* ([Wacks 2004](https://www.ehumanista.ucsb.edu/sites/secure.lsit.ucsb.edu.span.d7_eh/files/sitefiles/ehumanista/volume4/Wacks.pdf)).
+- **The signs and planets (104-111, parts 25-26):** the lists agree with Ptolemy and al-Biruni.
 
 ### Against foreign books
 - The preface (10:4-26, 11:5-8) speaks against "books of heretics", "the wisdom of the Greeks" and "parables of the Hagarites", and says that the author did not lean on the sayings of "Edom and Ishmael, Moab and the Hagarites" but on the prophets: Jotham's trees, Isaiah's vineyard, Ezekiel's eagle.

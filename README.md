@@ -29,6 +29,11 @@ objector speaks against a virtue, and the author answers him with a tale. Hebrew
 | 18 | Gate 3: Ahitub explains his parables | 76–81 | translated, reviewed |
 | 19 | Gate 4: the greyhound and the rabbits | 81–86 | translated, reviewed |
 | 20 | Gate 4: the dove and the raven | 86–89 | translated, reviewed |
-| – | The rest | 89–135 | in work |
+| 21 | Gate 4: the man who was king for a moment | 89–94 | translated, reviewed |
+| 22 | Gate 4: the wise fish and the ten senses | 94–97 | translated, reviewed |
+| 23 | Gate 4: the three kinds of hypocrites, and the purse left in trust | 97–100 | translated, reviewed |
+| 24 | Gate 4: the raven's fall and return | 100–103 | translated, reviewed |
+| 25 | Gate 5: the stork, the frog and the king's astrologers | 103–107 | translated, reviewed |
+| – | The rest | 108–135 | in work |
 
 The pages are built and published by GitHub Actions; `docs/*.html` and `docs/work.json` are not committed. The survey of the sources is in `RESEARCH.md`.
