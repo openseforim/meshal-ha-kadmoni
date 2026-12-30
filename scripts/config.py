@@ -73,7 +73,7 @@ those of the Hebrew Bible.</li>
 
 WORK = {"schema": 1, "slug": SLUG, "order": 29, "kind": "translation",
         "title": "Isaac ibn Sahula, *Meshal ha-Kadmoni*", "short_title": "*Meshal ha-Kadmoni*",
-        "title_he": TITLE_HE, "author": "Isaac ibn Sahula (13th century)", "source_lang": "Hebrew",
+        "doi": "10.5281/zenodo.25801406", "title_he": TITLE_HE, "author": "Isaac ibn Sahula (13th century)", "source_lang": "Hebrew",
         "status_label": "Complete · the preface, the introduction and the five gates",
         "start": "part-01.html", "start_label": "Preface",
         "summary": "Hebrew animal fables and debates in rhymed prose, Castile, about 1281: Hebrew with an English translation row by row.",
